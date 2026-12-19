@@ -1,5 +1,13 @@
 # Database Entity-Relationship Diagram (ER Diagram)
 
+## Entity-Relationship Diagram (ERDPlus Style)
+
+![Entity-Relationship Diagram (ERDPlus style)](er_diagram.png)
+
+## Relational Database Schema
+
+![Relational Schema](relational_schema.png)
+
 ## Mermaid Diagram
 
 ```mermaid
