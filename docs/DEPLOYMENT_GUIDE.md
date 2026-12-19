@@ -85,4 +85,4 @@ Open **`https://YOUR_ACCOUNT.alwaysdata.net/`** and verify that all pages, statu
    - **Security reminder:** Before creating the ZIP archive or pushing to GitHub, replace your real Alwaysdata password in `config/config.php` with `'YOUR_DB_PASSWORD'` (keep the real password only on the Alwaysdata server).
 3. **Technical report (10–20 lines):** ready in `docs/TECHNICAL_REPORT.md`.
 4. **ER diagram & justification:** ready in `docs/ER_DIAGRAM.md`.
-5. **GitHub repository (recommended):** `.gitignore` already excludes `config/config.php`, while `config/config.example.php` provides a safe template.
+5. **GitHub repository (recommended):** `.gitignore` already excludes `config/config.php` so real database credentials are not pushed.
