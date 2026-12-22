@@ -99,54 +99,46 @@ require_once __DIR__ . '/includes/header.php';
     </div>
 </section>
 
-<section class="kpi-grid" aria-label="Task summary metrics">
-    <article class="kpi-card">
-        <span class="kpi-label">Active Tasks</span>
-        <strong class="kpi-value"><?= (int)$summary['total_active'] ?></strong>
-        <span class="kpi-meta"><?= (int)$summary['total_archived'] ?> archived</span>
-    </article>
-
-    <article class="kpi-card">
-        <span class="kpi-label">Completion Rate</span>
-        <strong class="kpi-value kpi-success"><?= e($summary['completion_rate']) ?>%</strong>
-        <span class="kpi-meta"><?= (int)$summary['completed_count'] ?> completed</span>
-    </article>
-
-    <article class="kpi-card">
-        <span class="kpi-label">Overdue Tasks</span>
-        <strong class="kpi-value <?= (int)$summary['overdue_count'] > 0 ? 'kpi-danger' : '' ?>">
-            <?= (int)$summary['overdue_count'] ?>
-        </strong>
-        <span class="kpi-meta">Past due date</span>
-    </article>
-
-    <article class="kpi-card">
-        <span class="kpi-label">Upcoming (7 days)</span>
-        <strong class="kpi-value kpi-info"><?= (int)$summary['upcoming_count'] ?></strong>
-        <span class="kpi-meta">Due soon</span>
-    </article>
-</section>
-
-<section class="status-strip" aria-label="Tasks per status">
-    <div class="status-pill-card">
-        <span class="status-dot" style="background-color: #64748b;"></span>
-        <span>Pending</span>
-        <strong><?= (int)$summary['pending_count'] ?></strong>
+<section class="summary-bar" aria-label="Task summary metrics">
+    <div class="summary-metrics">
+        <div class="summary-item">
+            <span class="summary-label">Active:</span>
+            <strong><?= (int)$summary['total_active'] ?></strong>
+            <span class="summary-note">(<?= (int)$summary['total_archived'] ?> archived)</span>
+        </div>
+        <div class="summary-item">
+            <span class="summary-label">Completed:</span>
+            <strong class="text-success"><?= e($summary['completion_rate']) ?>%</strong>
+            <span class="summary-note">(<?= (int)$summary['completed_count'] ?>)</span>
+        </div>
+        <div class="summary-item">
+            <span class="summary-label">Overdue:</span>
+            <strong class="<?= (int)$summary['overdue_count'] > 0 ? 'text-danger' : '' ?>">
+                <?= (int)$summary['overdue_count'] ?>
+            </strong>
+        </div>
+        <div class="summary-item">
+            <span class="summary-label">Due in 7 days:</span>
+            <strong class="text-info"><?= (int)$summary['upcoming_count'] ?></strong>
+        </div>
     </div>
-    <div class="status-pill-card">
-        <span class="status-dot" style="background-color: #2563eb;"></span>
-        <span>In Progress</span>
-        <strong><?= (int)$summary['in_progress_count'] ?></strong>
-    </div>
-    <div class="status-pill-card">
-        <span class="status-dot" style="background-color: #16a34a;"></span>
-        <span>Completed</span>
-        <strong><?= (int)$summary['completed_count'] ?></strong>
-    </div>
-    <div class="status-pill-card">
-        <span class="status-dot" style="background-color: #9ca3af;"></span>
-        <span>Cancelled</span>
-        <strong><?= (int)$summary['cancelled_count'] ?></strong>
+    <div class="summary-statuses" aria-label="Tasks per status">
+        <span class="summary-status">
+            <span class="status-dot" style="background-color: #6c757d;"></span>
+            Pending: <strong><?= (int)$summary['pending_count'] ?></strong>
+        </span>
+        <span class="summary-status">
+            <span class="status-dot" style="background-color: #2c5d8f;"></span>
+            In Progress: <strong><?= (int)$summary['in_progress_count'] ?></strong>
+        </span>
+        <span class="summary-status">
+            <span class="status-dot" style="background-color: #1f6246;"></span>
+            Completed: <strong><?= (int)$summary['completed_count'] ?></strong>
+        </span>
+        <span class="summary-status">
+            <span class="status-dot" style="background-color: #a09a8e;"></span>
+            Cancelled: <strong><?= (int)$summary['cancelled_count'] ?></strong>
+        </span>
     </div>
 </section>
 
